@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatorHub | Multi-Niche Production Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-seedling"></i>
+                    <h2>CreatorHub</h2>
+                </div>
+                <!-- Workspace Switcher -->
+                <div class="workspace-switcher" id="workspace-switcher">
+                    <button class="workspace-current" id="workspace-current">
+                        <span class="ws-icon" id="ws-icon">🐵</span>
+                        <span class="ws-name" id="ws-name">Monkey AI</span>
+                        <i class="fa-solid fa-chevron-down ws-arrow"></i>
+                    </button>
+                    <div class="workspace-dropdown" id="workspace-dropdown">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </button>
+                <button class="nav-item" data-target="workflow">
+                    <i class="fa-solid fa-kanban"></i> Workflow
+                </button>
+                <button class="nav-item" data-target="calendar">
+                    <i class="fa-solid fa-calendar-alt"></i> Social Calendar
+                </button>
+                <button class="nav-item" data-target="ideas" id="nav-ideas">
+                    <i class="fa-solid fa-lightbulb"></i> Inspiration Hub
+                </button>
+                <button class="nav-item" data-target="content-bank">
+                    <i class="fa-solid fa-vault"></i> Content Bank
+                </button>
+                <div class="nav-divider"></div>
+                <button class="nav-item" data-target="niche-settings">
+                    <i class="fa-solid fa-sliders"></i> Niche Settings
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="user-info">
+                        <span class="user-name">Creative Studio</span>
+                        <span class="user-role" id="user-role-label">Multi-Niche Creator</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard Overview</h1>
+                    <span class="header-niche-badge" id="header-niche-badge">🐵 Monkey AI</span>
+                </div>
+                <div class="header-actions">
+                    <div class="date-display" id="current-date"></div>
+                    <button class="btn-primary" id="btn-create-new"><i class="fa-solid fa-plus"></i> Create New</button>
+                </div>
+            </header>
+
+            <!-- ====== DASHBOARD VIEW ====== -->
+            <div class="view-container active" id="view-dashboard">
+                <!-- Stat Cards Row -->
+                <div class="dashboard-grid" id="dashboard-grid">
+                    <!-- Stat cards injected by JS -->
+                </div>
+                
+                <!-- Row 1.5: Project Folders + Agent Folders -->
+                <div class="dash-row" style="display: flex; gap: 1.5rem; margin-top: 1.5rem;">
+                    <!-- Project Folders -->
+                    <div class="glass-panel" style="flex: 1;">
+                        <h2 class="dash-section-title"><i class="fa-solid fa-folder-open" style="margin-right: 8px; color: var(--primary-color);"></i>Folder Dự án</h2>
+                        <div class="dash-folders-grid" id="dash-project-folders">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Agent Folders -->
+                    <div class="glass-panel" style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h2 class="dash-section-title" style="margin-bottom: 0;"><i class="fa-solid fa-robot" style="margin-right: 8px; color: var(--accent-color);"></i>Folder Agent</h2>
+                            <button id="btn-add-agent-folder" class="btn-primary" style="padding: 6px 12px; font-size: 0.82rem;"><i class="fa-solid fa-plus"></i> Thêm Folder</button>
+                        </div>
+                        <div id="dash-agent-folders" style="display: flex; flex-direction: column; gap: 8px;">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Pipeline Chart + Schedule -->
+                <div class="dash-row" style="display: flex; gap: 1.5rem; margin-top: 1.5rem;">
+                    <div class="glass-panel" style="flex: 2; display: flex; flex-direction: column;">
+                        <h2 class="dash-section-title"><i class="fa-solid fa-chart-bar" style="margin-right: 8px; color: var(--primary-color);"></i>Production Pipeline</h2>
+                        <div style="flex-grow: 1; position: relative; min-height: 220px;">
+                            <canvas id="pipeline-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-section glass-panel" style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h2 class="dash-section-title" style="margin-bottom: 0;"><i class="fa-solid fa-clock" style="margin-right: 8px; color: var(--accent-color);"></i>Today's Schedule</h2>
+                            <button id="btn-edit-schedule" class="btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;"><i class="fa-solid fa-pen"></i> Edit</button>
+                        </div>
+                        <ul class="schedule-list" id="schedule-list" style="font-size: 0.9rem;">
+                            <!-- Rendered by JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Row 3: Upcoming Deadlines + This Week Preview -->
+                <div class="dash-row" style="display: flex; gap: 1.5rem; margin-top: 1.5rem;">
+                    <!-- Upcoming Deadlines -->
+                    <div class="glass-panel" style="flex: 1;">
+                        <h2 class="dash-section-title"><i class="fa-solid fa-triangle-exclamation" style="margin-right: 8px; color: #E65100;"></i>Cần chú ý</h2>
+                        <div id="dash-deadlines" class="dash-deadline-list">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- This Week Preview -->
+                    <div class="glass-panel" style="flex: 1.5;">
+                        <h2 class="dash-section-title"><i class="fa-solid fa-calendar-week" style="margin-right: 8px; color: #1565C0;"></i>Lịch tuần này</h2>
+                        <div id="dash-week-preview" class="dash-week-grid">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== WORKFLOW VIEW ====== -->
+            <div class="view-container" id="view-workflow">
+
+                <!-- Pipeline Progress Bar -->
+                <div class="workflow-pipeline" id="workflow-pipeline">
+                    <div class="pipeline-step active" data-col="col-idea">
+                        <div class="pipeline-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                        <div class="pipeline-info">
+                            <span class="pipeline-label">Idea</span>
+                            <span class="pipeline-count" id="pipe-count-idea">0</span>
+                        </div>
+                        <div class="pipeline-bar"><div class="pipeline-bar-fill" id="pipe-bar-idea"></div></div>
+                    </div>
+                    <div class="pipeline-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="pipeline-step" data-col="col-script">
+                        <div class="pipeline-icon"><i class="fa-solid fa-pen-fancy"></i></div>
+                        <div class="pipeline-info">
+                            <span class="pipeline-label">Script</span>
+                            <span class="pipeline-count" id="pipe-count-script">0</span>
+                        </div>
+                        <div class="pipeline-bar"><div class="pipeline-bar-fill" id="pipe-bar-script"></div></div>
+                    </div>
+                    <div class="pipeline-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="pipeline-step" data-col="col-storyboard">
+                        <div class="pipeline-icon"><i class="fa-solid fa-film"></i></div>
+                        <div class="pipeline-info">
+                            <span class="pipeline-label">Storyboard</span>
+                            <span class="pipeline-count" id="pipe-count-storyboard">0</span>
+                        </div>
+                        <div class="pipeline-bar"><div class="pipeline-bar-fill" id="pipe-bar-storyboard"></div></div>
+                    </div>
+                    <div class="pipeline-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="pipeline-step" data-col="col-production">
+                        <div class="pipeline-icon"><i class="fa-solid fa-video"></i></div>
+                        <div class="pipeline-info">
+                            <span class="pipeline-label">Production</span>
+                            <span class="pipeline-count" id="pipe-count-production">0</span>
+                        </div>
+                        <div class="pipeline-bar"><div class="pipeline-bar-fill" id="pipe-bar-production"></div></div>
+                    </div>
+                    <div class="pipeline-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="pipeline-step" data-col="col-ready">
+                        <div class="pipeline-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <div class="pipeline-info">
+                            <span class="pipeline-label">Ready</span>
+                            <span class="pipeline-count" id="pipe-count-ready">0</span>
+                        </div>
+                        <div class="pipeline-bar"><div class="pipeline-bar-fill" id="pipe-bar-ready"></div></div>
+                    </div>
+                    <div class="pipeline-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="pipeline-step" data-col="col-published">
+                        <div class="pipeline-icon"><i class="fa-solid fa-paper-plane"></i></div>
+                        <div class="pipeline-info">
+                            <span class="pipeline-label">Published</span>
+                            <span class="pipeline-count" id="pipe-count-published">0</span>
+                        </div>
+                        <div class="pipeline-bar"><div class="pipeline-bar-fill" id="pipe-bar-published"></div></div>
+                    </div>
+                </div>
+
+                <!-- Workflow Stats Bar -->
+                <div class="workflow-stats" id="workflow-stats">
+                    <div class="wf-stat">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <div class="wf-stat-info">
+                            <span class="wf-stat-value" id="wf-total">0</span>
+                            <span class="wf-stat-label">Tổng dự án</span>
+                        </div>
+                    </div>
+                    <div class="wf-stat">
+                        <i class="fa-solid fa-clock" style="color: #2E7D32;"></i>
+                        <div class="wf-stat-info">
+                            <span class="wf-stat-value" id="wf-ontime" style="color: #2E7D32;">0</span>
+                            <span class="wf-stat-label">Đúng hạn</span>
+                        </div>
+                    </div>
+                    <div class="wf-stat">
+                        <i class="fa-solid fa-triangle-exclamation" style="color: #E65100;"></i>
+                        <div class="wf-stat-info">
+                            <span class="wf-stat-value" id="wf-overdue" style="color: #E65100;">0</span>
+                            <span class="wf-stat-label">Trễ hạn</span>
+                        </div>
+                    </div>
+                    <div class="wf-stat">
+                        <i class="fa-solid fa-calendar-check" style="color: #1565C0;"></i>
+                        <div class="wf-stat-info">
+                            <span class="wf-stat-value" id="wf-thisweek" style="color: #1565C0;">0</span>
+                            <span class="wf-stat-label">Xong trong tuần</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter / Sort / Search Controls -->
+                <div class="workflow-controls" id="workflow-controls">
+                    <div class="wf-search-wrap">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="wf-search" placeholder="Tìm kiếm kịch bản...">
+                    </div>
+                    <div class="wf-filters">
+                        <div class="wf-filter-group">
+                            <label>Platform:</label>
+                            <button class="wf-filter-btn active" data-filter-plat="all">All</button>
+                            <button class="wf-filter-btn" data-filter-plat="tiktok"><i class="fa-brands fa-tiktok"></i></button>
+                            <button class="wf-filter-btn" data-filter-plat="facebook"><i class="fa-brands fa-facebook"></i></button>
+                            <button class="wf-filter-btn" data-filter-plat="instagram"><i class="fa-brands fa-instagram"></i></button>
+                            <button class="wf-filter-btn" data-filter-plat="youtube"><i class="fa-brands fa-youtube"></i></button>
+                        </div>
+                        <div class="wf-filter-group">
+                            <label>Pillar:</label>
+                            <select id="wf-filter-pillar">
+                                <option value="all">Tất cả</option>
+                                <!-- Dynamic options from workspace pillars -->
+                            </select>
+                        </div>
+                        <div class="wf-filter-group">
+                            <label>Format:</label>
+                            <select id="wf-filter-format">
+                                <option value="all">Tất cả</option>
+                                <option value="short">Short</option>
+                                <option value="long">Long</option>
+                            </select>
+                        </div>
+                        <div class="wf-filter-group">
+                            <label>Deadline:</label>
+                            <select id="wf-filter-deadline">
+                                <option value="all">Tất cả</option>
+                                <option value="overdue">Quá hạn</option>
+                                <option value="today">Hôm nay</option>
+                                <option value="week">Tuần này</option>
+                            </select>
+                        </div>
+                        <div class="wf-filter-group">
+                            <label>Sắp xếp:</label>
+                            <select id="wf-sort">
+                                <option value="priority">Ưu tiên</option>
+                                <option value="deadline">Deadline</option>
+                                <option value="name">Tên A-Z</option>
+                                <option value="created">Mới nhất</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch Action Bar (hidden by default) -->
+                <div class="batch-action-bar" id="batch-action-bar">
+                    <span id="batch-count">0 đã chọn</span>
+                    <div class="batch-actions">
+                        <select id="batch-move-target">
+                            <option value="">Di chuyển đến...</option>
+                            <option value="col-idea">1. Idea</option>
+                            <option value="col-script">2. Script</option>
+                            <option value="col-storyboard">3. Storyboard</option>
+                            <option value="col-production">4. Production</option>
+                            <option value="col-ready">5. Ready</option>
+                            <option value="col-published">6. Published</option>
+                        </select>
+                        <button class="btn-batch-move btn-primary" id="btn-batch-move" style="padding: 6px 14px; font-size: 0.85rem;"><i class="fa-solid fa-arrows-turn-right"></i> Di chuyển</button>
+                        <button class="btn-batch-delete btn-secondary" id="btn-batch-delete" style="padding: 6px 14px; font-size: 0.85rem; border-color: #C62828; color: #C62828;"><i class="fa-solid fa-trash"></i> Xóa</button>
+                        <button class="btn-batch-cancel" id="btn-batch-cancel" style="background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:1rem;"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+
+                <!-- Kanban Board -->
+                <div class="kanban-board">
+                    <div class="kanban-column" id="col-idea">
+                        <h3><i class="fa-solid fa-lightbulb" style="color:#F9A825;margin-right:6px;"></i>Idea Collection <span class="count">0</span></h3>
+                        <div class="kanban-cards"></div>
+                    </div>
+                    <div class="kanban-column" id="col-script">
+                        <h3><i class="fa-solid fa-pen-fancy" style="color:#7B1FA2;margin-right:6px;"></i>Scripting &amp; Context <span class="count">0</span></h3>
+                        <div class="kanban-cards"></div>
+                    </div>
+                    <div class="kanban-column" id="col-storyboard">
+                        <h3><i class="fa-solid fa-film" style="color:#0288D1;margin-right:6px;"></i>Storyboarding <span class="count">0</span></h3>
+                        <div class="kanban-cards"></div>
+                    </div>
+                    <div class="kanban-column" id="col-production">
+                        <h3><i class="fa-solid fa-video" style="color:#D3826F;margin-right:6px;"></i>Production <span class="count">0</span></h3>
+                        <div class="kanban-cards"></div>
+                    </div>
+                    <div class="kanban-column" id="col-ready">
+                        <h3><i class="fa-solid fa-rocket" style="color:#2E7D32;margin-right:6px;"></i>Ready to Post <span class="count">0</span></h3>
+                        <div class="kanban-cards"></div>
+                    </div>
+                    <div class="kanban-column" id="col-published">
+                        <h3><i class="fa-solid fa-paper-plane" style="color:#7B1FA2;margin-right:6px;"></i>Published <span class="count">0</span></h3>
+                        <div class="kanban-cards"></div>
+                    </div>
+                </div>
+
+                <!-- Confetti canvas -->
+                <canvas id="confetti-canvas"></canvas>
+            </div>
+
+            <!-- ====== CALENDAR VIEW ====== -->
+            <div class="view-container" id="view-calendar">
+                <div class="glass-panel">
+                    <div class="calendar-header-bar">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <h2 id="calendar-month-year" style="margin-bottom: 0;">Month Year</h2>
+                            <span class="cal-ready-badge"><i class="fa-solid fa-rocket"></i> Ready to Post only</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 0.78rem; color: var(--text-muted);"><i class="fa-solid fa-arrows-up-down-left-right" style="margin-right: 4px;"></i>Kéo thả để đổi lịch</span>
+                            <div class="calendar-controls">
+                                <button id="btn-prev-month"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button id="btn-today">Today</button>
+                                <button id="btn-next-month"><i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Headers and Days rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== INSPIRATION HUB VIEW ====== -->
+            <div class="view-container" id="view-ideas">
+                
+                <!-- Workflow Guide -->
+                <div class="inspo-workflow-guide glass-panel" id="inspo-workflow-guide">
+                    <div class="inspo-guide-header">
+                        <h3><i class="fa-solid fa-compass" style="margin-right: 8px; color: var(--primary-color);"></i>Workflow Nghiên cứu nội dung</h3>
+                        <button class="inspo-guide-dismiss" id="btn-dismiss-guide" title="Ẩn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="inspo-guide-steps">
+                        <div class="inspo-step">
+                            <div class="inspo-step-num">1</div>
+                            <div class="inspo-step-content">
+                                <strong>Thêm kênh đối thủ</strong>
+                                <p>Paste URL TikTok, YouTube, Facebook, Instagram để theo dõi</p>
+                            </div>
+                        </div>
+                        <div class="inspo-step-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                        <div class="inspo-step">
+                            <div class="inspo-step-num">2</div>
+                            <div class="inspo-step-content">
+                                <strong>Scrape video nổi bật</strong>
+                                <p>Thu thập dữ liệu Views, Engagement, VPH từ các kênh</p>
+                            </div>
+                        </div>
+                        <div class="inspo-step-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                        <div class="inspo-step">
+                            <div class="inspo-step-num">3</div>
+                            <div class="inspo-step-content">
+                                <strong>Biến thành ý tưởng</strong>
+                                <p>Nhấn "Use" để tạo kịch bản mới từ video viral</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competitor Tracker -->
+                <div class="glass-panel" style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 style="margin: 0;"><i class="fa-solid fa-binoculars" style="margin-right: 8px; color: var(--accent-color);"></i>Competitor Tracker <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted);">(Theo dõi Kênh)</span></h2>
+                        <button id="btn-add-channels" class="btn-primary" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-plus"></i> Add Channels</button>
+                    </div>
+                    <div class="competitor-grid" id="competitor-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Dream 100 -->
+                <div class="glass-panel">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 style="margin: 0;"><i class="fa-solid fa-fire-flame-curved" style="margin-right: 8px; color: #E65100;"></i>Dream 100 <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted);">(Video Nổi Bật)</span></h2>
+                        <div style="display: flex; gap: 10px;">
+                            <button id="btn-refresh-dream100" class="btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-rotate-right"></i> Refetch API</button>
+                            <button id="btn-add-dream100" class="btn-primary" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-plus"></i> Add Video</button>
+                        </div>
+                    </div>
+                    
+                    <div id="dream100-content">
+                        <div class="dream100-table-container">
+                            <table class="dream100-table">
+                                <thead>
+                                    <tr>
+                                        <th>Platform</th>
+                                        <th>Video Details</th>
+                                        <th>Post Date</th>
+                                        <th>Views</th>
+                                        <th>Engagement</th>
+                                        <th>VPH <span style="font-size: 0.7rem; font-weight: normal;">(YT)</span></th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dream100-tbody">
+                                    <!-- Rendered by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ====== CONTENT BANK VIEW ====== -->
+            <div class="view-container" id="view-content-bank">
+                <!-- Tabs -->
+                <div class="cb-tabs">
+                    <button class="cb-tab active" data-cb-tab="swipe"><i class="fa-solid fa-bookmark"></i> Swipe File</button>
+                    <button class="cb-tab" data-cb-tab="published"><i class="fa-solid fa-chart-line"></i> Published Posts</button>
+                </div>
+
+                <!-- Swipe File Tab -->
+                <div class="cb-panel active" id="cb-panel-swipe">
+                    <div class="glass-panel">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h2 style="margin: 0;">Swipe File <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted);">Mẫu hay để tái sử dụng</span></h2>
+                            <button id="btn-add-swipe" class="btn-primary" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-plus"></i> Add Entry</button>
+                        </div>
+                        <div class="swipe-filters">
+                            <button class="swipe-filter-btn active" data-swipe-type="all">All</button>
+                            <button class="swipe-filter-btn" data-swipe-type="hook">🪝 Hook</button>
+                            <button class="swipe-filter-btn" data-swipe-type="caption">📝 Caption</button>
+                            <button class="swipe-filter-btn" data-swipe-type="hashtag_set">🏷️ Hashtag Set</button>
+                            <button class="swipe-filter-btn" data-swipe-type="script_template">📜 Script Template</button>
+                        </div>
+                        <div class="swipe-grid" id="swipe-grid">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Published Posts Tab -->
+                <div class="cb-panel" id="cb-panel-published">
+                    <div class="glass-panel">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h2 style="margin: 0;">Published Posts <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted);">Theo dõi hiệu quả</span></h2>
+                            <button id="btn-add-published" class="btn-primary" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-plus"></i> Add Post</button>
+                        </div>
+                        <!-- Performance Stats Bar -->
+                        <div class="pub-stats-bar" id="pub-stats-bar">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <div class="published-table-container">
+                            <table class="dream100-table">
+                                <thead>
+                                    <tr>
+                                        <th>Status</th>
+                                        <th>Title</th>
+                                        <th>Platform</th>
+                                        <th>Published</th>
+                                        <th>Views</th>
+                                        <th>Notes</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="published-tbody">
+                                    <!-- Rendered by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== NICHE SETTINGS VIEW ====== -->
+            <div class="view-container" id="view-niche-settings">
+                <!-- Niche Identity Editor -->
+                <div class="niche-identity-editor glass-panel" style="margin-bottom: 1.5rem;">
+                    <div class="niche-identity-header">
+                        <div>
+                            <h2><i class="fa-solid fa-pen-to-square" style="margin-right: 8px; color: var(--primary-color);"></i>Niche Identity</h2>
+                            <p style="color: var(--text-muted); margin-bottom: 0; font-size: 0.9rem;">Chỉnh sửa tên và icon của ngách hiện tại</p>
+                        </div>
+                    </div>
+                    <div class="niche-identity-form med-form">
+                        <div class="niche-icon-picker">
+                            <label>Icon</label>
+                            <input type="text" id="settings-niche-icon" maxlength="2" class="niche-icon-input" placeholder="🎯">
+                        </div>
+                        <div class="niche-name-input-wrap">
+                            <label>Tên Ngách</label>
+                            <input type="text" id="settings-niche-name" placeholder="Nhập tên ngách...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- Content Pillars -->
+                    <div class="glass-panel">
+                        <h2><i class="fa-solid fa-tags" style="margin-right: 8px; color: var(--primary-color);"></i>Content Pillars</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">Phân loại nội dung theo chủ đề</p>
+                        <div class="pillar-tags" id="settings-pillars">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <div class="pillar-add" style="margin-top: 12px; display: flex; gap: 8px;">
+                            <input type="text" id="new-pillar-input" placeholder="Tên pillar mới..." style="flex: 1;">
+                            <button id="btn-add-pillar" class="btn-primary" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Brand Profile -->
+                    <div class="glass-panel">
+                        <h2><i class="fa-solid fa-palette" style="margin-right: 8px; color: var(--accent-color);"></i>Brand Profile</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">Thiết lập phong cách cho niche này</p>
+                        <div class="med-form">
+                            <div class="form-group">
+                                <label>Tone of Voice</label>
+                                <input type="text" id="settings-tone" placeholder="VD: Fun, accessible, slightly nerdy">
+                            </div>
+                            <div class="form-group">
+                                <label>Default Hashtags</label>
+                                <input type="text" id="settings-hashtags" placeholder="#AI #MonkeyAI #AITools">
+                            </div>
+                            <div class="form-group">
+                                <label>Platform Priority</label>
+                                <div class="platform-priority-list" id="settings-platform-priority">
+                                    <!-- Rendered by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Short Video Checklist Template -->
+                    <div class="glass-panel">
+                        <h2><i class="fa-solid fa-bolt" style="margin-right: 8px; color: #F9A825;"></i>Short Video Checklist</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">Template checklist cho video ngắn</p>
+                        <ul class="settings-checklist" id="settings-checklist-short">
+                            <!-- Rendered by JS -->
+                        </ul>
+                        <div style="margin-top: 12px; display: flex; gap: 8px;">
+                            <input type="text" id="new-checklist-short-input" placeholder="Bước mới...">
+                            <button class="btn-add-checklist-step btn-primary" data-target="short" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Long Video Checklist Template -->
+                    <div class="glass-panel">
+                        <h2><i class="fa-solid fa-clapperboard" style="margin-right: 8px; color: #D3826F;"></i>Long Video Checklist</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">Template checklist cho video dài</p>
+                        <ul class="settings-checklist" id="settings-checklist-long">
+                            <!-- Rendered by JS -->
+                        </ul>
+                        <div style="margin-top: 12px; display: flex; gap: 8px;">
+                            <input type="text" id="new-checklist-long-input" placeholder="Bước mới...">
+                            <button class="btn-add-checklist-step btn-primary" data-target="long" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
+                    <button id="btn-delete-workspace" class="btn-secondary" style="padding: 10px 24px; font-size: 1rem; border-color: #C62828; color: #C62828;"><i class="fa-solid fa-trash"></i> Xoá Dự án này</button>
+                    <button id="btn-save-settings" class="btn-primary" style="padding: 10px 32px; font-size: 1rem;"><i class="fa-solid fa-check"></i> Save All Settings</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal: Add Channels -->
+    <div class="modal-overlay" id="modal-add-channels" style="display: none;">
+        <div class="modal-content glass-panel" style="width: 500px; padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="margin: 0;">Add Competitor Channels</h3>
+                <button class="btn-close-modal" id="btn-close-channels" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="med-form">
+                <div class="form-group">
+                    <label>Paste Channel URLs (One per line)</label>
+                    <textarea id="ta-channel-urls" rows="6" placeholder="https://www.tiktok.com/@user&#10;https://www.youtube.com/@user"></textarea>
+                    <small style="color: var(--text-muted); margin-top: 5px; display: block;">Supports TikTok, YouTube, Facebook, Instagram. Auto-detects platforms.</small>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 1rem;">
+                    <button class="btn-secondary" id="btn-cancel-channels">Cancel</button>
+                    <button class="btn-primary" id="btn-save-channels">Save Channels</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Create Clips from Long Video -->
+    <div class="modal-overlay" id="modal-create-clips" style="display: none;">
+        <div class="modal-content glass-panel" style="width: 480px; padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="margin: 0;"><i class="fa-solid fa-scissors" style="margin-right: 8px;"></i>Create Clips</h3>
+                <button id="btn-close-clips-modal" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">Tạo short video clips từ video dài. Mỗi clip sẽ được liên kết về video gốc.</p>
+            <input type="hidden" id="clips-parent-id">
+            <div class="med-form">
+                <div class="form-group">
+                    <label>Số lượng clips</label>
+                    <input type="number" id="clips-count" value="3" min="1" max="10">
+                </div>
+                <div id="clips-title-list" class="clips-title-list">
+                    <!-- Rendered by JS when count changes -->
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 1rem;">
+                    <button class="btn-secondary" id="btn-cancel-clips">Cancel</button>
+                    <button class="btn-primary" id="btn-confirm-clips"><i class="fa-solid fa-scissors"></i> Create Clips</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Swipe File Entry -->
+    <div class="modal-overlay" id="modal-add-swipe" style="display: none;">
+        <div class="modal-content glass-panel" style="width: 520px; padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="margin: 0;"><i class="fa-solid fa-bookmark" style="margin-right: 8px;"></i>Add to Swipe File</h3>
+                <button id="btn-close-swipe-modal" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="med-form">
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="swipe-type">
+                        <option value="hook">🪝 Hook</option>
+                        <option value="caption">📝 Caption</option>
+                        <option value="hashtag_set">🏷️ Hashtag Set</option>
+                        <option value="script_template">📜 Script Template</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="swipe-content" rows="4" placeholder="Nội dung..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Source</label>
+                        <input type="text" id="swipe-source" placeholder="Tự nghĩ / URL">
+                    </div>
+                    <div class="form-group">
+                        <label>Pillar</label>
+                        <select id="swipe-pillar">
+                            <!-- Dynamic from workspace -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Rating</label>
+                    <div class="star-rating" id="swipe-rating">
+                        <span class="star" data-val="1">★</span>
+                        <span class="star" data-val="2">★</span>
+                        <span class="star" data-val="3">★</span>
+                        <span class="star" data-val="4">★</span>
+                        <span class="star" data-val="5">★</span>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 1rem;">
+                    <button class="btn-secondary" id="btn-cancel-swipe">Cancel</button>
+                    <button class="btn-primary" id="btn-save-swipe">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Dream 100 Video -->
+    <div class="modal-overlay" id="modal-add-dream100" style="display: none;">
+        <div class="modal-content glass-panel" style="width: 540px; padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="margin: 0;"><i class="fa-solid fa-fire-flame-curved" style="margin-right: 8px; color: #E65100;"></i>Thêm Video vào Dream 100</h3>
+                <button id="btn-close-dream100-modal" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="med-form">
+                <div class="form-group">
+                    <label>Video URL</label>
+                    <input type="text" id="d100-url" placeholder="https://www.tiktok.com/@user/video/... hoặc YouTube URL">
+                    <small id="d100-platform-hint" style="display: none; margin-top: 4px; font-size: 0.78rem; font-weight: 600;"></small>
+                </div>
+                <div class="form-group">
+                    <label>Video Title</label>
+                    <input type="text" id="d100-title" placeholder="Tên hoặc mô tả ngắn của video...">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Platform</label>
+                        <select id="d100-platform">
+                            <option value="tiktok">TikTok</option>
+                            <option value="youtube">YouTube</option>
+                            <option value="facebook">Facebook</option>
+                            <option value="instagram">Instagram</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Post Date</label>
+                        <input type="date" id="d100-date">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Views</label>
+                        <input type="number" id="d100-views" placeholder="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Engagement %</label>
+                        <input type="number" id="d100-engagement" placeholder="0.0" min="0" step="0.1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Ghi chú <span style="font-weight: 400; color: var(--text-muted);">(tùy chọn — vì sao video này hay?)</span></label>
+                    <textarea id="d100-notes" rows="2" placeholder="Hook hay, editing style tốt, concept mới..."></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 1rem;">
+                    <button class="btn-secondary" id="btn-cancel-dream100">Cancel</button>
+                    <button class="btn-primary" id="btn-save-dream100"><i class="fa-solid fa-plus"></i> Thêm Video</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Published Post -->
+    <div class="modal-overlay" id="modal-add-published" style="display: none;">
+        <div class="modal-content glass-panel" style="width: 520px; padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="margin: 0;"><i class="fa-solid fa-chart-line" style="margin-right: 8px;"></i>Add Published Post</h3>
+                <button id="btn-close-published-modal" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="med-form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="pub-title" placeholder="Tên video...">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Platform</label>
+                        <select id="pub-platform">
+                            <option value="tiktok">TikTok</option>
+                            <option value="youtube">YouTube</option>
+                            <option value="facebook">Facebook</option>
+                            <option value="instagram">Instagram</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Published Date</label>
+                        <input type="date" id="pub-date">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Views</label>
+                        <input type="number" id="pub-views" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="pub-status">
+                            <option value="performing">🟢 Performing</option>
+                            <option value="average">🟡 Average</option>
+                            <option value="flop">🔴 Flop</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="pub-notes" rows="2" placeholder="Ghi chú hiệu quả..."></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 1rem;">
+                    <button class="btn-secondary" id="btn-cancel-published">Cancel</button>
+                    <button class="btn-primary" id="btn-save-published">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Create New Workspace/Project -->
+    <div class="modal-overlay" id="modal-add-workspace" style="display: none;">
+        <div class="modal-content glass-panel modal-add-workspace-content" style="width: 580px; padding: 2rem; max-height: 90vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="margin: 0;"><i class="fa-solid fa-folder-plus" style="margin-right: 8px; color: var(--primary-color);"></i>Tạo Dự án Mới</h3>
+                <button id="btn-close-workspace-modal" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="med-form">
+                <!-- Name & Icon Row -->
+                <div class="form-row">
+                    <div class="form-group" style="flex: 0 0 80px;">
+                        <label>Icon</label>
+                        <input type="text" id="new-ws-icon" maxlength="2" class="niche-icon-input" placeholder="🎯" style="text-align: center; font-size: 1.5rem; padding: 8px;">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Tên Dự án <span style="color: #C62828;">*</span></label>
+                        <input type="text" id="new-ws-name" placeholder="VD: Cooking Channel, Tech Review...">
+                    </div>
+                </div>
+
+                <!-- Emoji Quick Picker -->
+                <div class="form-group">
+                    <label style="font-size: 0.85rem; color: var(--text-muted);">Chọn nhanh icon</label>
+                    <div class="emoji-quick-picker" id="emoji-quick-picker">
+                        <button type="button" data-emoji="🎯">🎯</button>
+                        <button type="button" data-emoji="🎬">🎬</button>
+                        <button type="button" data-emoji="🎵">🎵</button>
+                        <button type="button" data-emoji="🎮">🎮</button>
+                        <button type="button" data-emoji="📚">📚</button>
+                        <button type="button" data-emoji="💻">💻</button>
+                        <button type="button" data-emoji="🍳">🍳</button>
+                        <button type="button" data-emoji="✈️">✈️</button>
+                        <button type="button" data-emoji="💪">💪</button>
+                        <button type="button" data-emoji="🎨">🎨</button>
+                        <button type="button" data-emoji="📸">📸</button>
+                        <button type="button" data-emoji="🏠">🏠</button>
+                        <button type="button" data-emoji="💰">💰</button>
+                        <button type="button" data-emoji="🐶">🐶</button>
+                        <button type="button" data-emoji="🌿">🌿</button>
+                        <button type="button" data-emoji="🔬">🔬</button>
+                        <button type="button" data-emoji="🎤">🎤</button>
+                        <button type="button" data-emoji="🚗">🚗</button>
+                        <button type="button" data-emoji="👗">👗</button>
+                        <button type="button" data-emoji="🤖">🤖</button>
+                    </div>
+                </div>
+
+                <div class="new-ws-divider"></div>
+
+                <!-- Brand Profile -->
+                <div class="form-group">
+                    <label>Tone of Voice</label>
+                    <input type="text" id="new-ws-tone" placeholder="VD: Fun, educational, inspirational...">
+                </div>
+                <div class="form-group">
+                    <label>Default Hashtags</label>
+                    <input type="text" id="new-ws-hashtags" placeholder="#YourNiche #Content #Creator">
+                </div>
+
+                <!-- Platform Priority -->
+                <div class="form-group">
+                    <label>Platform Priority</label>
+                    <div class="new-ws-platform-grid" id="new-ws-platforms">
+                        <label class="new-ws-platform-item"><input type="checkbox" value="tiktok" checked> <i class="fa-brands fa-tiktok"></i> TikTok</label>
+                        <label class="new-ws-platform-item"><input type="checkbox" value="youtube"> <i class="fa-brands fa-youtube" style="color:#FF0000;"></i> YouTube</label>
+                        <label class="new-ws-platform-item"><input type="checkbox" value="facebook"> <i class="fa-brands fa-facebook" style="color:#1877F2;"></i> Facebook</label>
+                        <label class="new-ws-platform-item"><input type="checkbox" value="instagram"> <i class="fa-brands fa-instagram" style="color:#E1306C;"></i> Instagram</label>
+                    </div>
+                </div>
+
+                <div class="new-ws-divider"></div>
+
+                <!-- Content Pillars -->
+                <div class="form-group">
+                    <label>Content Pillars <span style="font-weight: 400; color: var(--text-muted);">(tuỳ chọn, có thể thêm sau)</span></label>
+                    <div class="new-ws-pillars-tags" id="new-ws-pillars-tags">
+                        <!-- Dynamic tags -->
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 8px;">
+                        <input type="text" id="new-ws-pillar-input" placeholder="Thêm pillar..." style="flex: 1;">
+                        <button type="button" id="btn-new-ws-add-pillar" class="btn-primary" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.5rem;">
+                    <button class="btn-secondary" id="btn-cancel-workspace">Huỷ</button>
+                    <button class="btn-primary" id="btn-save-workspace"><i class="fa-solid fa-plus" style="margin-right: 6px;"></i>Tạo Dự án</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Confirm Delete Workspace -->
+    <div class="modal-overlay" id="modal-delete-workspace" style="display: none;">
+        <div class="modal-content glass-panel" style="width: 420px; padding: 2rem; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+            <h3 style="margin-bottom: 0.5rem;">Xoá Dự án?</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;" id="delete-ws-message">
+                Toàn bộ dữ liệu (kịch bản, calendar, content bank...) của dự án này sẽ bị xoá vĩnh viễn. Hành động này không thể hoàn tác.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 10px;">
+                <button class="btn-secondary" id="btn-cancel-delete-ws">Huỷ</button>
+                <button class="btn-primary" id="btn-confirm-delete-ws" style="background: #C62828; border-color: #C62828;"><i class="fa-solid fa-trash" style="margin-right: 6px;"></i>Xoá vĩnh viễn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Editor Overlay -->
+    <div class="fullscreen-editor" id="fullscreen-editor">
+        <div class="editor-header">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <h2 id="form-title">Draft Script</h2>
+                <span class="editor-format-badge" id="editor-format-badge"></span>
+                <span class="editor-parent-link" id="editor-parent-link" style="display:none;"></span>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button type="button" id="btn-create-clips" class="btn-secondary" style="display: none;"><i class="fa-solid fa-scissors"></i> Create Clips</button>
+                <button type="button" id="btn-mark-published" class="btn-secondary" style="display: none;"><i class="fa-solid fa-paper-plane"></i> Mark Published</button>
+                <button type="button" id="btn-save-script" class="btn-primary">Save & Close</button>
+                <button type="button" id="btn-delete-script" class="btn-secondary" style="display: none; border-color: var(--primary-color); color: var(--primary-color);"><i class="fa-solid fa-trash"></i> Delete</button>
+                <button type="button" id="btn-close-editor" class="btn-secondary" style="border-color: var(--text-muted); color: var(--text-muted);"><i class="fa-solid fa-xmark"></i> Cancel</button>
+            </div>
+        </div>
+        
+        <div class="editor-content med-form">
+            <input type="hidden" id="card-id">
+            <input type="hidden" id="card-parent-id">
+            
+            <!-- Left Column: Info & Ref -->
+            <div class="editor-col">
+                <div class="form-group">
+                    <label>Video Title</label>
+                    <input type="text" id="f-title" placeholder="Enter title...">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Format</label>
+                        <select id="f-format">
+                            <option value="short">Short-form (< 90s)</option>
+                            <option value="long">Long-form (Video dài)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Platforms</label>
+                        <div class="platform-checkboxes" id="f-platforms-container">
+                            <label><input type="checkbox" value="tiktok" class="p-check"> TikTok</label>
+                            <label><input type="checkbox" value="facebook" class="p-check"> FB</label>
+                            <label><input type="checkbox" value="instagram" class="p-check"> IG</label>
+                            <label><input type="checkbox" value="youtube" class="p-check"> YT</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Content Pillar</label>
+                        <select id="f-pillar">
+                            <!-- Dynamic from workspace -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date Scheduled</label>
+                        <input type="date" id="f-date">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select id="f-priority">
+                            <option value="high">🔥 High</option>
+                            <option value="medium" selected>⚡ Medium</option>
+                            <option value="low">💧 Low</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Status</label>
+                        <select id="f-status">
+                            <option value="col-idea">1. Idea Collection</option>
+                            <option value="col-script">2. Scripting & Context</option>
+                            <option value="col-storyboard">3. Storyboarding</option>
+                            <option value="col-production">4. Production</option>
+                            <option value="col-ready">5. Ready to Post</option>
+                            <option value="col-published">6. Published (Đã đăng)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="flex-grow: 1; display: flex; flex-direction: column;">
+                    <label>Reference Script / Competitor Idea</label>
+                    <textarea id="f-ref-script" style="flex-grow: 1;" placeholder="Paste the competitor's hook and script here..."></textarea>
+                </div>
+            </div>
+
+            <!-- Right Column: My Script, Storyboard, Checklist -->
+            <div class="editor-col" style="flex: 1.5;">
+                <div class="form-group">
+                    <label>Personalized Script (Your Context)</label>
+                    <textarea id="f-script" rows="4" placeholder="Rewrite the idea based on your personal context..."></textarea>
+                </div>
+                
+                <div class="form-group" style="flex-grow: 1; display: flex; flex-direction: column;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <label style="margin: 0;">Storyboard & Voiceover</label>
+                        <button type="button" id="btn-add-scene" class="btn-secondary" style="padding: 2px 8px; font-size: 0.8rem;"><i class="fa-solid fa-plus"></i> Add Scene</button>
+                    </div>
+                    <div class="storyboard-container" style="flex-grow: 1; display: flex; flex-direction: column;">
+                        <div class="storyboard-header">
+                            <div>#</div>
+                            <div>Visual / Hành động</div>
+                            <div>Voiceover / Text</div>
+                            <div><i class="fa-solid fa-trash"></i></div>
+                        </div>
+                        <div id="storyboard-rows" style="overflow-y: auto; flex-grow: 1;">
+                            <!-- Rows injected by JS -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Production Checklist</label>
+                    <ul class="checklist" id="production-checklist">
+                        <!-- Dynamic checklist rendered by JS based on format + workspace template -->
+                    </ul>
+                </div>
+
+                <div class="form-group viral-package-section">
+                    <label><i class="fa-solid fa-rocket"></i> Viral Package <span style="font-weight: 400; color: var(--text-muted); font-size: 0.85rem;">(Chuẩn bị đăng bài)</span></label>
+                    <div class="viral-package-fields">
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label style="font-size: 0.85rem; color: var(--text-muted);">Caption</label>
+                            <textarea id="f-vp-caption" rows="2" placeholder="Viết caption cho bài đăng..."></textarea>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label style="font-size: 0.85rem; color: var(--text-muted);">Hashtags</label>
+                            <input type="text" id="f-vp-hashtags" placeholder="#trend #viral #fyp ...">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label style="font-size: 0.85rem; color: var(--text-muted);">Text trên Video / Thumbnail</label>
+                            <input type="text" id="f-vp-thumbnail" placeholder="Ý tưởng text hiển thị trên video hoặc thumbnail...">
+                        </div>
+                        <!-- Long-video only SEO fields -->
+                        <div id="seo-fields" style="display: none;">
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label style="font-size: 0.85rem; color: var(--text-muted);"><i class="fa-solid fa-magnifying-glass"></i> SEO Title</label>
+                                <input type="text" id="f-vp-seo-title" placeholder="SEO-optimized title cho YouTube...">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label style="font-size: 0.85rem; color: var(--text-muted);"><i class="fa-solid fa-align-left"></i> SEO Description</label>
+                                <textarea id="f-vp-seo-desc" rows="2" placeholder="Mô tả tối ưu SEO..."></textarea>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label style="font-size: 0.85rem; color: var(--text-muted);"><i class="fa-solid fa-tag"></i> SEO Tags</label>
+                                <input type="text" id="f-vp-seo-tags" placeholder="tag1, tag2, tag3...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
